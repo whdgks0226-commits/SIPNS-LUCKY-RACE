@@ -17,7 +17,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><div><p>SHINIL P&amp;S · YEAR-END PARTY 2026</p><h1>LUCKY RACE<span class="version">2.2</span></h1></div></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><div><p>SHINIL P&amp;S · YEAR-END PARTY 2026</p><h1>LUCKY RACE<span class="version">2.4</span></h1></div></div>
   <div class="header-round"><span id="roundText">ROUND 01</span><span class="header-rule"></span><span id="headerPlayers">180명 출전</span></div>
   <div class="header-actions"><button id="soundToggle" class="icon-button" aria-label="소리 끄기" title="소리 켜기 / 끄기">소리 켜짐</button><button id="theater" class="secondary">관람 모드</button><button id="fullscreen" class="secondary">전체 화면</button></div>
 </header>
@@ -47,8 +47,8 @@
     <section class="control-section action-section"><button id="start" class="primary full">레이스 시작<span>180명 동시 출발</span></button><div class="action-pair"><button id="pause" class="secondary" disabled>일시정지</button><button id="abort" class="quiet" disabled>회차 취소</button></div><button id="next" class="primary full hidden">당첨자 제외 · 다음 회차</button><p id="status" class="hint" role="status">테스트 명단 180명으로 바로 시작할 수 있습니다.</p></section>
     <section class="control-section"><div class="section-label">LIVE LEADERBOARD<span id="rankMeta">상위 5명</span></div><ol id="rankList" class="ranks"></ol></section>
     <section class="control-section tools-section"><button id="openParticipants" class="secondary full">참가자 명단 등록</button><div class="action-pair"><button id="openHistory" class="secondary">당첨 이력</button><button id="exportCsv" class="secondary">CSV 저장</button></div><button id="undo" class="quiet full">직전 회차 취소 · 당첨자 복구</button></section>
-    <details class="control-section sound-section"><summary>음악 · 결승 연출</summary><label for="volume">볼륨 <output id="volumeValue">45%</output></label><input id="volume" type="range" min="0" max="100" value="45"><label class="check"><input id="slow" type="checkbox" checked> 첫 골인만 슬로우 모션</label><label for="zoomLevel">결승 확대</label><select id="zoomLevel"><option value="1.6">부드럽게</option><option value="2.2" selected>가까이</option><option value="2.8">아주 가까이</option></select><label for="bgmFile">다른 BGM으로 변경</label><input id="bgmFile" type="file" accept="audio/*"><label for="winFile">다른 축하음으로 변경</label><input id="winFile" type="file" accept="audio/*"><button id="resetAudio" class="quiet full">내장 음악으로 돌아가기</button><p class="hint">레이스 BGM과 폭죽·팡파르가 내장되어 있습니다. 선택한 외부 음악은 다시 열 때 재선택하세요.</p></details>
-    <p class="footer-note">SIPNS LUCKY RACE 2.2<br>명단·당첨 이력은 현재 브라우저에 저장됩니다.</p>
+    <details class="control-section sound-section"><summary>음악 · 결승 연출</summary><label for="volume">볼륨 <output id="volumeValue">45%</output></label><input id="volume" type="range" min="0" max="100" value="45"><label class="check"><input id="slow" type="checkbox" checked> 결승 입구부터 상위 3명 골인까지 슬로우 모션</label><label for="zoomLevel">결승 확대</label><select id="zoomLevel"><option value="1.6">부드럽게</option><option value="2.2" selected>가까이</option><option value="2.8">아주 가까이</option></select><label for="bgmFile">다른 BGM으로 변경</label><input id="bgmFile" type="file" accept="audio/*"><label for="winFile">다른 축하음으로 변경</label><input id="winFile" type="file" accept="audio/*"><button id="resetAudio" class="quiet full">내장 음악으로 돌아가기</button><p class="hint">레이스 BGM과 폭죽·팡파르가 내장되어 있습니다. 선택한 외부 음악은 다시 열 때 재선택하세요.</p></details>
+    <p class="footer-note">SIPNS LUCKY RACE 2.4<br>명단·당첨 이력은 현재 브라우저에 저장됩니다.</p>
   </aside>
 </div>
 <dialog id="participantsDialog" class="app-dialog"><div class="dialog-head"><div><span class="eyebrow">PARTICIPANTS</span><h2>참가자 한 번에 등록</h2></div><button data-close="participantsDialog" class="close" aria-label="닫기">×</button></div><p>쉼표마다 한 명입니다. 줄바꿈이나 엑셀 붙여넣기도 가능합니다.</p><label for="names" class="sr-only">참가자 이름</label><textarea id="names" rows="8" placeholder="김철수, 이영희, 박민수, 최지영"></textarea><div class="name-info"><b id="nameCount">입력 0명</b><span id="duplicateInfo">최대 250명</span></div><p class="hint">동명이인은 별도 참가자로 등록됩니다. 이름 옆 번호로 구분합니다.</p><div class="dialog-actions"><button id="demo" class="secondary">180명 샘플</button><button id="register" class="primary">명단 적용</button></div></dialog>
@@ -1201,15 +1201,15 @@ const ASSET_WIN="data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcu
   $('start').onclick=$('spectatorStart').onclick=start;$('pause').onclick=$('spectatorPause').onclick=pause;$('abort').onclick=abort;$('next').onclick=$('spectatorNext').onclick=$('resultsNext').onclick=next;
   function announce(eyebrow,title,duration=1.5){$('toastEyebrow').textContent=eyebrow;$('toastTitle').textContent=title;game.toastUntil=game.elapsed+duration;$('raceToast').classList.add('on');}
   function firstFinish(winner){
-    game.firstFinishAt=game.elapsed;game.slowRemaining=0;game.camera.focusId=winner.id;$('winnerName').textContent=label(winner);$('winnerPrize').textContent=game.prize;$('winnerFlash').classList.remove('hidden');
+    game.firstFinishAt=game.elapsed;game.camera.focusId=winner.id;$('winnerName').textContent=label(winner);$('winnerPrize').textContent=game.prize;$('winnerFlash').classList.remove('hidden');
     game.toastUntil=0;$('raceToast').classList.remove('on');
     for(let i=0;i<150;i++)game.confetti.push({x:Math.random(),y:-.3*Math.random(),vx:(Math.random()-.5)*.16,vy:.14+Math.random()*.30,r:2+Math.random()*4,color:['#efcb82','#62e6ff','#f4f5fa','#ff94b2'][i%4],angle:Math.random()*6});
     const session=game.session;sound.winner().then(()=>{if(game.session===session&&game.phase==='race')sound.startRace();});
   }
   function complete(){
-    if(game.phase==='done')return;game.phase='done';game.finishedAt=game.elapsed;game.paused=false;
+    if(game.phase==='done')return;game.phase='done';game.finishedAt=game.elapsed;game.paused=false;game.slowRemaining=0;
     const winners=game.engine.finishers.slice(0,game.target).map(p=>({id:p.id,name:p.name,rank:p.rank,time:p.time}));
-    history.push({prize:game.prize,winners,time:new Date().toISOString(),map:game.mapId,mapName:game.engine.map.name,seed:game.engine.seed,version:'2.2'});save();try{localStorage.removeItem(INFLIGHT);}catch(e){}
+    history.push({prize:game.prize,winners,time:new Date().toISOString(),map:game.mapId,mapName:game.engine.map.name,seed:game.engine.seed,version:'2.4'});save();try{localStorage.removeItem(INFLIGHT);}catch(e){}
     if(!sound.playingWinner)sound.stop();$('pauseVeil').classList.add('hidden');updateUI();updateHUD();
   }
   function showResults(){game.resultsShown=true;const h=history[history.length-1];$('resultsTitle').textContent=h.winners.length+'명의 당첨을 축하합니다!';$('resultsInfo').textContent=h.prize+' · '+h.winners.length+'명 확정 · 다음 회차 '+remaining().length+'명';$('resultsGrid').replaceChildren();h.winners.forEach((p,i)=>{const d=document.createElement('div');d.className='winner-item';const n=document.createElement('b');n.textContent=String(i+1).padStart(2,'0');const name=document.createElement('span');name.textContent=label(p);d.append(n,name);$('resultsGrid').append(d);});$('resultsDialog').showModal();}
@@ -1222,7 +1222,7 @@ const ASSET_WIN="data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcu
     if(game.phase==='idle'){$('cameraLabel').textContent='STARTING GRID';$('leaderName').textContent=remaining().length?'오늘의 행운은 누구에게?':'모든 추첨이 완료되었습니다';$('leaderSub').textContent=remaining().length+'개의 가능성, 하나의 레이스';$('phaseLabel').textContent='READY TO RACE';$('stageHint').textContent='출발은 넓게, 레이스는 선두와 함께';}
     else if(game.phase==='countdown'){$('cameraLabel').textContent='GET READY';$('phaseLabel').textContent='COUNTDOWN';$('leaderName').textContent=game.prize;$('leaderSub').textContent=engine.balls.length+'명 · 상위 '+game.target+'명 당첨';}
     else if(game.phase==='done'){$('cameraLabel').textContent='WINNERS CONFIRMED';$('leaderName').textContent='1등 '+label(engine.finishers[0]);$('leaderSub').textContent=game.target+'명 당첨 확정';$('phaseLabel').textContent='RACE COMPLETE';$('stageHint').textContent='당첨자 제외 후 다음 회차를 시작하세요';}
-    else if(lead){$('cameraLabel').textContent=count?'NEXT FINISHER':game.slowRemaining>0?'PHOTO FINISH · 순간 슬로우':$('cameraMode').value==='chase'?'LEADER CAM · 좌우 추격':'COURSE CAM · 넓게 보기';$('leaderName').textContent=(count?'다음 골인 · ':'1위 · ')+label(lead);const second=active[1];$('leaderSub').textContent=second?'추격 중 '+label(second)+(Math.abs(lead.y-second.y)<65?' · 초접전':''):'결승선을 향해!';$('phaseLabel').textContent=atFinish&&!count?'FINAL BATTLE':'LIVE RACE';$('stageHint').textContent=atFinish?'마지막 회전문, 끝까지 알 수 없는 승부':'커브를 넘어, 선두를 향해';}
+    else if(lead){$('cameraLabel').textContent=game.slowRemaining>0?'SLOW MOTION · '+count+'/'+Math.min(3,game.target)+'명 골인':count?'NEXT FINISHER':$('cameraMode').value==='chase'?'LEADER CAM · 좌우 추격':'COURSE CAM · 넓게 보기';$('leaderName').textContent=(count?'다음 골인 · ':'1위 · ')+label(lead);const second=active[1];$('leaderSub').textContent=second?'추격 중 '+label(second)+(Math.abs(lead.y-second.y)<65?' · 초접전':''):'결승선을 향해!';$('phaseLabel').textContent=game.slowRemaining>0?'SLOW MOTION':atFinish&&!count?'FINAL BATTLE':'LIVE RACE';$('stageHint').textContent=atFinish?'마지막 회전문, 끝까지 알 수 없는 승부':'커브를 넘어, 선두를 향해';}
     const shown=engine.finishers.concat(active.slice(0,Math.max(0,5-engine.finishers.length))).slice(0,game.phase==='done'?15:5);
     $('rankList').replaceChildren();$('rankMeta').textContent=count?'골인 '+count+'명':'상위 5명';
     if(game.phase==='idle'||game.phase==='countdown'){const li=document.createElement('li');li.className='empty';li.textContent='출발하면 실시간 순위가 표시됩니다.';$('rankList').append(li);}
@@ -1242,20 +1242,24 @@ const ASSET_WIN="data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcu
       let steps=0;
       while(!e.done&&steps++<64){
         const current=e.leader();
-        if(!game.slowUsed&&!e.finishers.length&&$('slow').checked&&current&&current.y>e.finishY-(e.recoilPaddle?20:70)){game.slowUsed=true;game.slowRemaining=.7;announce('PHOTO FINISH','결승선 바로 앞!',.7);}
-        const slow=game.slowRemaining>0&&!e.finishers.length;
-        const realCost=STEP/(slow?.35:speed);
+        const slowLimit=Math.min(3,game.target);
+        if(current&&current.y>=e.throatStartY-80)game.slowUsed=true;
+        const slow=!!($('slow').checked&&game.slowUsed&&e.finishers.length<slowLimit);
+        if(slow&&game.slowRemaining===0)announce('SLOW MOTION','결승 입구! 상위 '+slowLimit+'명 골인까지',1.5);
+        game.slowRemaining=slow?1:0;
+        const realCost=STEP/(slow?Math.min(.35,speed*.35):speed);
         if(game.accumulator<realCost)break;
         const finished=e.step(STEP);game.accumulator-=realCost;
-        game.slowRemaining=Math.max(0,game.slowRemaining-realCost);
+
         for(const winner of finished)if(winner.rank===1)firstFinish(winner);
+        if(game.slowRemaining&&e.finishers.length>=slowLimit){game.slowRemaining=0;if(!e.done)announce('RACE SPEED','정상 속도 복귀!',1.2);}
       }
       game.accumulator=Math.min(game.accumulator,.25);
       if(e.done){game.accumulator=0;complete();}
       const rebounds=e.rebounds||[];
       if(rebounds.length>game.lastReboundIndex){
         const rebound=rebounds[rebounds.length-1],front=e.leader();game.lastReboundIndex=rebounds.length;
-        if(!e.finishers.length&&front&&Math.abs(front.y-rebound.y)<320&&game.elapsed-game.lastReboundNotice>1.25){
+        if(e.finishers.length<Math.min(3,game.target)&&front&&Math.abs(front.y-rebound.y)<320&&game.elapsed-game.lastReboundNotice>1.25){
           game.lastReboundNotice=game.elapsed;game.reboundPulse={id:rebound.id,until:game.elapsed+.85};announce('REBOUND · 역전 기회',label(rebound)+' · 입구에서 튕겨 나왔다!',1.1);sound.overtake();
         }
       }
@@ -1372,7 +1376,7 @@ const ASSET_WIN="data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcu
   window.addEventListener('resize',resize);
   mapButtons();initialize();requestAnimationFrame(frame);
   // Read-only diagnostics for QA. No participant or result mutation interface is exposed.
-  Object.defineProperty(window,'luckyRaceStatus',{get:()=>({phase:game.phase,paused:game.paused,map:game.mapId,participants:game.engine.balls.length,winners:game.engine.finishers.length,remaining:remaining().length,camera:{x:game.camera.x,y:game.camera.y,zoom:game.camera.zoom},elapsed:game.elapsed,meanFrameMs:game.frameMs.length?game.frameMs.reduce((a,b)=>a+b,0)/game.frameMs.length:0,storageOK:saveOK})});
+  Object.defineProperty(window,'luckyRaceStatus',{get:()=>({phase:game.phase,paused:game.paused,map:game.mapId,participants:game.engine.balls.length,winners:game.engine.finishers.length,remaining:remaining().length,camera:{x:game.camera.x,y:game.camera.y,zoom:game.camera.zoom},elapsed:game.elapsed,slowMotion:!!game.slowRemaining,slowLimit:Math.min(3,game.target),meanFrameMs:game.frameMs.length?game.frameMs.reduce((a,b)=>a+b,0)/game.frameMs.length:0,storageOK:saveOK})});
 })();
 </script>
 </body>
